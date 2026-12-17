@@ -1,0 +1,612 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Kondisi Alam Kelas 5 MI</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background: linear-gradient(135deg, #d8f7ff, #fff2c6);
+    min-height: 100vh;
+    padding: 20px;
+    color: #26364a;
+}
+
+.container {
+    max-width: 650px;
+    margin: 20px auto;
+    background: white;
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.header {
+    text-align: center;
+    background: linear-gradient(135deg, #31c6a5, #3b9eea);
+    color: white;
+    padding: 28px 15px;
+    border-radius: 20px;
+    margin-bottom: 22px;
+}
+
+.header .emoji {
+    font-size: 48px;
+}
+
+.header h1 {
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.header p {
+    font-size: 15px;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    flex-wrap: wrap;
+}
+
+.info span {
+    background: #fff0ba;
+    padding: 10px 15px;
+    border-radius: 12px;
+    color: #725000;
+}
+
+.progress {
+    width: 100%;
+    height: 13px;
+    background: #e9edf2;
+    border-radius: 20px;
+    margin-bottom: 22px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #35c99a;
+    transition: width 0.3s;
+}
+
+.question {
+    background: #effaff;
+    border-left: 6px solid #36a9e1;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.question h2 {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.options {
+    display: grid;
+    gap: 12px;
+}
+
+.option {
+    width: 100%;
+    padding: 16px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: bold;
+    border: 2px solid #dce8f1;
+    border-radius: 15px;
+    background: #fff;
+    cursor: pointer;
+    transition: 0.2s;
+    color: #26364a;
+}
+
+.option:hover:not(:disabled) {
+    background: #e5f8ff;
+    border-color: #35a9e1;
+    transform: translateY(-2px);
+}
+
+.option:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.option.correct {
+    background: #d5f8df;
+    border-color: #27ae60;
+    color: #176b36;
+}
+
+.option.wrong {
+    background: #ffe0df;
+    border-color: #ed625c;
+    color: #a52c28;
+}
+
+.feedback {
+    display: none;
+    padding: 17px;
+    margin-top: 18px;
+    border-radius: 15px;
+    line-height: 1.6;
+}
+
+.feedback.show {
+    display: block;
+}
+
+.feedback.good {
+    background: #d9f8e3;
+    border: 2px solid #45bd70;
+}
+
+.feedback.bad {
+    background: #fff0d8;
+    border: 2px solid #f3b34c;
+}
+
+.next-btn, .restart-btn {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 15px;
+    background: #ff9e43;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.next-btn:hover, .restart-btn:hover {
+    background: #ed8528;
+}
+
+.result {
+    display: none;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.result .trophy {
+    font-size: 75px;
+}
+
+.result h2 {
+    color: #159d79;
+    font-size: 27px;
+    margin: 15px;
+}
+
+.final-score {
+    font-size: 48px;
+    color: #f29a26;
+    font-weight: bold;
+    margin: 15px;
+}
+
+.result p {
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #82909e;
+    font-size: 13px;
+}
+
+@media(max-width:480px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 16px;
+        margin: 8px auto;
+    }
+
+    .header h1 {
+        font-size: 21px;
+    }
+
+    .question h2 {
+        font-size: 17px;
+    }
+
+    .option {
+        font-size: 15px;
+        padding: 15px;
+    }
+
+    .info {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="emoji">🌍🌳☀️</div>
+        <h1>Petualangan Kondisi Alam</h1>
+        <p>Kuis Interaktif Kelas 5 MI</p>
+        <p>Yuk, uji pengetahuanmu tentang alam!</p>
+    </div>
+
+    <div id="quiz">
+
+        <div class="info">
+            <span id="number">Soal 1 dari 10</span>
+            <span id="score">⭐ Skor: 0</span>
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+
+        <div class="question">
+            <h2 id="questionText"></h2>
+        </div>
+
+        <div class="options" id="options"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <button class="next-btn" id="nextBtn"
+        onclick="nextQuestion()" style="display:none;">
+            Soal Berikutnya ➜
+        </button>
+
+    </div>
+
+    <div class="result" id="result">
+        <div class="trophy" id="trophy">🏆</div>
+        <h2>Kuis Selesai!</h2>
+        <p>Hebat! Kamu sudah menyelesaikan semua soal.</p>
+        <div class="final-score" id="finalScore">0</div>
+        <h3 id="grade"></h3>
+        <p id="message"></p>
+
+        <button class="restart-btn" onclick="restartQuiz()">
+            🔄 Main Lagi
+        </button>
+    </div>
+
+    <div class="footer">
+        Media Pembelajaran IPAS | Kelas 5 MI
+    </div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+q: "Apa yang dimaksud dengan kondisi alam?",
+a: [
+"Kondisi lingkungan alam di suatu wilayah",
+"Kegiatan manusia di dalam rumah",
+"Peraturan yang dibuat masyarakat",
+"Jumlah penduduk suatu daerah"
+],
+correct: 0,
+explain: "Kondisi alam adalah keadaan lingkungan alam suatu wilayah, seperti gunung, sungai, laut, hutan, dan dataran."
+},
+
+{
+q: "Manakah yang termasuk kenampakan alam?",
+a: [
+"Jembatan dan jalan raya",
+"Gunung dan sungai",
+"Rumah dan gedung",
+"Bandara dan pelabuhan"
+],
+correct: 1,
+explain: "Gunung dan sungai terbentuk secara alami sehingga termasuk kenampakan alam."
+},
+
+{
+q: "Salah satu penyebab terjadinya banjir adalah ...",
+a: [
+"Menanam pohon di halaman",
+"Membersihkan saluran air",
+"Membuang sampah ke sungai",
+"Membuat taman sekolah"
+],
+correct: 2,
+explain: "Sampah yang menumpuk di sungai dapat menghambat aliran air sehingga meningkatkan risiko banjir."
+},
+
+{
+q: "Apa yang dapat menyebabkan tanah longsor?",
+a: [
+"Penebangan pohon di lereng secara berlebihan",
+"Menanam pohon di sekitar bukit",
+"Menjaga hutan tetap hijau",
+"Membuat terasering di lahan miring"
+],
+correct: 0,
+explain: "Akar pohon membantu mengikat tanah. Jika banyak pohon ditebang, tanah menjadi lebih mudah bergerak."
+},
+
+{
+q: "Perubahan alam yang disebabkan oleh aktivitas gunung berapi disebut ...",
+a: [
+"Pasang surut",
+"Letusan gunung api",
+"Penguapan air",
+"Angin darat"
+],
+correct: 1,
+explain: "Letusan gunung api merupakan peristiwa alam yang dapat mengubah bentuk permukaan bumi."
+},
+
+{
+q: "Mengapa hutan penting bagi kehidupan manusia?",
+a: [
+"Menambah pencemaran udara",
+"Mengurangi jumlah air tanah",
+"Menyediakan oksigen dan menjaga lingkungan",
+"Menyebabkan tanah menjadi tandus"
+],
+correct: 2,
+explain: "Hutan membantu menghasilkan oksigen, menyerap air, menjaga tanah, dan menjadi tempat hidup berbagai hewan."
+},
+
+{
+q: "Apa dampak kekeringan bagi kehidupan masyarakat?",
+a: [
+"Persediaan air semakin melimpah",
+"Kesulitan mendapatkan air bersih",
+"Tanaman tumbuh semakin subur",
+"Semua sungai menjadi penuh"
+],
+correct: 1,
+explain: "Kekeringan menyebabkan berkurangnya persediaan air sehingga masyarakat dan tanaman dapat mengalami kesulitan."
+},
+
+{
+q: "Kegiatan manusia yang dapat membantu menjaga kondisi alam adalah ...",
+a: [
+"Membakar hutan",
+"Membuang limbah ke sungai",
+"Menebang pohon sembarangan",
+"Melakukan penghijauan"
+],
+correct: 3,
+explain: "Penghijauan dengan menanam pohon membantu menjaga keseimbangan lingkungan dan mengurangi kerusakan alam."
+},
+
+{
+q: "Apa pengaruh banjir terhadap kegiatan ekonomi masyarakat?",
+a: [
+"Perdagangan dan aktivitas pasar dapat terganggu",
+"Semua hasil panen meningkat",
+"Transportasi selalu berjalan lancar",
+"Pendapatan semua pedagang meningkat"
+],
+correct: 0,
+explain: "Banjir dapat merusak barang dagangan, menghambat transportasi, dan mengganggu kegiatan jual beli."
+},
+
+{
+q: "Bagaimana cara yang tepat untuk mengurangi dampak perubahan kondisi alam?",
+a: [
+"Membuang sampah sembarangan",
+"Menebang semua pohon",
+"Menjaga lingkungan dan melakukan penghijauan",
+"Membiarkan saluran air tersumbat"
+],
+correct: 2,
+explain: "Menjaga kebersihan, menanam pohon, dan merawat lingkungan merupakan tindakan yang membantu mengurangi risiko kerusakan alam."
+}
+
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function showQuestion() {
+
+    answered = false;
+
+    const q = questions[current];
+
+    document.getElementById("number").textContent =
+        `Soal ${current + 1} dari ${questions.length}`;
+
+    document.getElementById("score").textContent =
+        `⭐ Skor: ${score}`;
+
+    document.getElementById("progress").style.width =
+        `${(current / questions.length) * 100}%`;
+
+    document.getElementById("questionText").textContent =
+        q.q;
+
+    document.getElementById("feedback").className = "feedback";
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("nextBtn").style.display = "none";
+
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    const letters = ["A", "B", "C", "D"];
+
+    q.a.forEach((answer, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "option";
+
+        button.textContent =
+            `${letters[index]}. ${answer}`;
+
+        button.onclick = () => checkAnswer(index);
+
+        optionsDiv.appendChild(button);
+
+    });
+
+}
+
+function checkAnswer(selected) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const q = questions[current];
+
+    const buttons = document.querySelectorAll(".option");
+
+    buttons.forEach((button, index) => {
+
+        button.disabled = true;
+
+        if (index === q.correct) {
+            button.classList.add("correct");
+        }
+
+        if (index === selected && selected !== q.correct) {
+            button.classList.add("wrong");
+        }
+
+    });
+
+    const feedback = document.getElementById("feedback");
+
+    if (selected === q.correct) {
+
+        score += 10;
+
+        feedback.className = "feedback show good";
+
+        feedback.innerHTML =
+            "🎉 <b>Hebat! Jawaban kamu benar!</b><br>" +
+            q.explain;
+
+    } else {
+
+        feedback.className = "feedback show bad";
+
+        feedback.innerHTML =
+            "💡 <b>Jangan menyerah, tetap semangat!</b><br>" +
+            "Jawaban yang tepat adalah: <b>" +
+            q.a[q.correct] + "</b>.<br>" +
+            q.explain;
+
+    }
+
+    document.getElementById("score").textContent =
+        `⭐ Skor: ${score}`;
+
+    const nextBtn = document.getElementById("nextBtn");
+
+    nextBtn.style.display = "block";
+
+    if (current === questions.length - 1) {
+        nextBtn.textContent = "Lihat Hasil 🏆";
+    }
+
+}
+
+function nextQuestion() {
+
+    if (!answered) return;
+
+    current++;
+
+    if (current < questions.length) {
+        showQuestion();
+    } else {
+        showResult();
+    }
+
+}
+
+function showResult() {
+
+    document.getElementById("quiz").style.display = "none";
+
+    const result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    document.getElementById("finalScore").textContent =
+        score + " / 100";
+
+    let grade = "";
+    let message = "";
+    let trophy = "";
+
+    if (score >= 90) {
+        grade = "Luar Biasa! 🌟";
+        message = "Kamu sangat memahami materi kondisi alam dan perubahannya. Pertahankan prestasimu!";
+        trophy = "🏆";
+    } else if (score >= 70) {
+        grade = "Bagus Sekali! 👏";
+        message = "Pengetahuanmu sudah bagus. Teruslah belajar agar semakin hebat!";
+        trophy = "🥇";
+    } else if (score >= 50) {
+        grade = "Tetap Semangat! 💪";
+        message = "Kamu sudah berusaha dengan baik. Ayo pelajari kembali materi dan coba lagi!";
+        trophy = "📚";
+    } else {
+        grade = "Ayo Belajar Lagi! 🌱";
+        message = "Jangan berkecil hati. Terus belajar dan berlatih agar pemahamanmu semakin baik!";
+        trophy = "🌈";
+    }
+
+    document.getElementById("grade").textContent = grade;
+    document.getElementById("message").textContent = message;
+    document.getElementById("trophy").textContent = trophy;
+
+    document.getElementById("progress").style.width = "100%";
+
+}
+
+function restartQuiz() {
+
+    current = 0;
+    score = 0;
+    answered = false;
+
+    document.getElementById("quiz").style.display = "block";
+
+    document.getElementById("result").style.display = "none";
+
+    showQuestion();
+
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
